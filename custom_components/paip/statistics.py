@@ -26,7 +26,6 @@ from homeassistant.components.recorder.statistics import (
 )
 from homeassistant.const import UnitOfVolume
 from homeassistant.core import HomeAssistant
-from homeassistant.util import dt as dt_util
 
 from paip import AccountData, Bill
 
