@@ -22,7 +22,7 @@
   "loggers": [
     "paip"
   ],
-  "quality_scale": "bronze",
+  "quality_scale": "silver",
   "requirements": [
     "python-paip==0.1.0",
     "reportlab>=4.0"
