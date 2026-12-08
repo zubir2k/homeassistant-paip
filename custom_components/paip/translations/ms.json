@@ -1,0 +1,178 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tambah akaun air PAIP",
+        "description": "Masukkan nombor akaun 10 digit (No Akaun) daripada bil PAIP anda. Tambah lagi akaun kemudian dengan menambah integrasi semula atau melalui Konfigurasi.",
+        "data": {
+          "account_number": "Nombor akaun",
+          "nickname": "Nama panggilan (pilihan)"
+        },
+        "data_description": {
+          "nickname": "Digunakan untuk nama peranti, cth. Rumah Temerloh. Lalai kepada alamat jalan."
+        }
+      },
+      "reconfigure": {
+        "title": "Konfigurasi semula akaun air PAIP",
+        "description": "Tambah akaun air PAIP atau kemas kini nama panggilan akaun sedia ada.",
+        "data": {
+          "account_number": "Nombor akaun",
+          "nickname": "Nama panggilan (pilihan)"
+        },
+        "data_description": {
+          "nickname": "Digunakan untuk nama peranti, cth. Rumah Temerloh. Lalai kepada alamat jalan."
+        }
+      }
+    },
+    "error": {
+      "invalid_account": "Nombor akaun PAIP mestilah 10 digit.",
+      "account_not_found": "PAIP tiada rekod untuk nombor akaun ini.",
+      "already_added": "Akaun ini telah pun ditambah.",
+      "cannot_connect": "Tidak dapat menghubungi PahangGo. Sila cuba lagi nanti.",
+      "unknown": "Ralat tidak dijangka."
+    },
+    "abort": {
+      "already_configured": "PAIP sudah disediakan.",
+      "account_added": "{nickname} telah ditambah ke akaun PAIP anda.",
+      "reconfigure_successful": "Konfigurasi semula berjaya."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Akaun PAIP",
+        "menu_options": {
+          "add_account": "Tambah akaun",
+          "remove_accounts": "Buang akaun"
+        }
+      },
+      "add_account": {
+        "title": "Tambah akaun air PAIP",
+        "data": {
+          "account_number": "Nombor akaun",
+          "nickname": "Nama panggilan (pilihan)"
+        }
+      },
+      "remove_accounts": {
+        "title": "Buang akaun",
+        "data": {
+          "remove": "Akaun untuk dibuang"
+        }
+      }
+    },
+    "error": {
+      "invalid_account": "Nombor akaun PAIP mestilah 10 digit.",
+      "account_not_found": "PAIP tiada rekod untuk nombor akaun ini.",
+      "already_added": "Akaun ini telah pun ditambah.",
+      "cannot_connect": "Tidak dapat menghubungi PahangGo. Sila cuba lagi nanti.",
+      "unknown": "Ralat tidak dijangka.",
+      "keep_one": "Kekalkan sekurang-kurangnya satu akaun, atau padam integrasi ini."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": {
+        "name": "Baki"
+      },
+      "amount_due": {
+        "name": "Jumlah perlu dibayar"
+      },
+      "latest_bill_amount": {
+        "name": "Bil terkini"
+      },
+      "water_charge": {
+        "name": "Caj air"
+      },
+      "arrears": {
+        "name": "Tunggakan"
+      },
+      "latest_bill_usage": {
+        "name": "Penggunaan bil terkini"
+      },
+      "average_monthly_usage": {
+        "name": "Purata penggunaan bulanan"
+      },
+      "meter_reading": {
+        "name": "Bacaan meter"
+      },
+      "bill_date": {
+        "name": "Tarikh bil"
+      },
+      "due_date": {
+        "name": "Tarikh akhir bayaran"
+      },
+      "last_payment_amount": {
+        "name": "Bayaran terakhir"
+      },
+      "last_payment_date": {
+        "name": "Tarikh bayaran terakhir"
+      },
+      "account_status": {
+        "name": "Status akaun"
+      }
+    },
+    "binary_sensor": {
+      "overdue": {
+        "name": "Tertunggak"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Segar semula"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Segar semula",
+      "description": "Dapatkan data PAIP terkini sekarang.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Entri konfigurasi",
+          "description": "Biarkan kosong untuk menyegar semula semua."
+        }
+      }
+    },
+    "generate_bill_pdf": {
+      "name": "Jana PDF bil",
+      "description": "Hasilkan bil sebagai PDF (susun atur sama seperti aplikasi PahangGo) dan pulangkan pautan peribadi dengan had masa. Fail disimpan di /config/paip_bills/, bukan di /config/www awam.",
+      "fields": {
+        "account_number": {
+          "name": "Nombor akaun",
+          "description": "Akaun PAIP yang telah dikonfigurasi."
+        },
+        "bill_number": {
+          "name": "Nombor bil",
+          "description": "BBTTTT, cth. 102026. Biarkan kosong untuk bil terkini."
+        },
+        "expires": {
+          "name": "Pautan sah selama",
+          "description": "Tempoh jam pautan berfungsi (1–168). Pautan juga berhenti berfungsi apabila Home Assistant dimulakan semula."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Gagal mengemas kini akaun PAIP: {errors}"
+    },
+    "no_accounts_configured": {
+      "message": "Tiada akaun PAIP dikonfigurasi."
+    },
+    "entry_not_loaded": {
+      "message": "Entri PAIP tersebut belum dimuatkan."
+    },
+    "account_not_configured": {
+      "message": "Akaun tersebut belum dikonfigurasi dalam PAIP."
+    },
+    "no_bills": {
+      "message": "Tiada bil tersedia untuk akaun ini."
+    },
+    "bill_not_found": {
+      "message": "Bil {bill_number} tiada dalam enam bil terakhir."
+    },
+    "pdf_generation_failed": {
+      "message": "Gagal menjana PDF bil: {error}"
+    }
+  }
+}
