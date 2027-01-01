@@ -294,6 +294,12 @@ Go to Settings → Devices & services → PAIP → ⋮ → **Delete**. Then unin
 
 This is an independent community project and is not affiliated with, endorsed by, or connected to Pengurusan Air Pahang Berhad (PAIP) or PahangGo.
 
-## Join us
+## 📢 Join us
 
-* Join the local community discussion at [Home Assistant Malaysia](https://www.facebook.com/groups/homeassistantmalaysia).
+<a href="https://home-assistant.my">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://home-assistant.my/badge/ha-malaysia-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://home-assistant.my/badge/ha-malaysia.png">
+    <img alt="Home Assistant Malaysia" src="https://home-assistant.my/badge/ha-malaysia.png" width="240">
+  </picture>
+</a>
