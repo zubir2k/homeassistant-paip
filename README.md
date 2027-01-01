@@ -296,10 +296,13 @@ This is an independent community project and is not affiliated with, endorsed by
 
 ## 📢 Join us
 
-<a href="https://home-assistant.my">
+<a href="https://home-assistant.my/projects.html">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://home-assistant.my/badge/ha-malaysia-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://home-assistant.my/badge/ha-malaysia.png">
-    <img alt="Home Assistant Malaysia" src="https://home-assistant.my/badge/ha-malaysia.png" width="240">
+    <source media="(prefers-color-scheme: dark)"
+      srcset="https://home-assistant.my/badge/ha-malaysia-dark.png">
+    <source media="(prefers-color-scheme: light)"
+      srcset="https://home-assistant.my/badge/ha-malaysia.png">
+    <img alt="Home Assistant Malaysia"
+      src="https://home-assistant.my/badge/ha-malaysia.png" width="220">
   </picture>
 </a>
